@@ -173,7 +173,7 @@ Our app, Curbside, is hosted on Google Cloud Run in the `us-east4` region. Becau
 
 **Running it yourself.** Every file needed is in the repo, and its `README.md` has the full commands. The steps are:
 
-1. **Database.** On MySQL 8, run `sql/restaurants_dump.sql` as an administrator. It creates the `restaurants` database with all 16 tables, the CHECK constraints, the triggers and the data. (`sql/create_tables.sql` and `sql/triggers.sql` build an empty copy instead.) On a local server, also load MySQL's time zone tables, because the app converts stop times with `CONVERT_TZ`; Cloud SQL already has them.
+1. **Database.** On MySQL 8, run `sql/restaurants_dump.sql` as an administrator. It creates the `restaurants` database with all 16 tables, the CHECK constraints, the triggers and the data. (`sql/create_tables.sql` and `sql/triggers.sql` build an empty copy instead.) On a local server, also run `sql/time_zones.sql`, which loads the time zones the app converts stop times with (`CONVERT_TZ`). Cloud SQL already has them.
 2. **Database accounts.** Create the app's account with `CREATE USER 'curbside_app'@'%' IDENTIFIED BY '...'`, then run `curbside/app_permissions.sql`. `curbside/dev_permissions.sql` creates the developer account from Part 3.
 3. **App.** In the `curbside` folder, create a virtual environment and run `pip install -r requirements.txt`. Copy `.env.example` to `.env`, then set `SECRET_KEY` to a random value and `DB_HOST`, `DB_PORT`, `DB_USER` and `DB_PASSWORD` to your database.
 4. **Run.** Start the app with `python -m flask --app app run --port=8080` and open <http://127.0.0.1:8080/>.

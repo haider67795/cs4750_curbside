@@ -17,6 +17,7 @@ CS 4750 final project. Curbside is a food truck and restaurant directory built w
 | `sql/create_tables.sql` | The 16 tables, with keys and CHECK constraints |
 | `sql/triggers.sql` | The 7 triggers |
 | `sql/restaurants_dump.sql` | Full `mysqldump` of the database: tables, triggers and data |
+| `sql/time_zones.sql` | MySQL time zone data for the zones the app offers, for a local server |
 
 ## Recreating the project
 
@@ -30,7 +31,13 @@ mysql -u root -p < sql/restaurants_dump.sql
 
 To build an empty copy instead, run `sql/create_tables.sql` and then `sql/triggers.sql`.
 
-The app converts stop times with `CONVERT_TZ` and named time zones such as `America/New_York`. Cloud SQL already has the time zone tables. On a local MySQL server, load them first. On Linux and macOS, run `mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root -p mysql`. On Windows, use the time zone package from the MySQL website.
+The app converts stop times with `CONVERT_TZ` and named time zones such as `America/New_York`, which need MySQL's time zone tables. Cloud SQL already has them. A new local server does not, so load the zones the app uses:
+
+```bash
+mysql -u root -p < sql/time_zones.sql
+```
+
+This file only adds rows when the server has no time zone data, so it is safe to run on any server.
 
 ### 2. Database accounts
 
