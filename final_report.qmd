@@ -71,7 +71,13 @@ MenuItemPhoto($\underline{\text{photo\_id}}$, menu_item_id)
 
 ## Where the Database Is Hosted
 
-Our database, `restaurants`, runs on Google Cloud SQL for MySQL `8.4.13-google` at `136.70.83.143` (instance `cs4750-restaurants-v2`, region `us-east4`). Our connections to the database use TLS, and all 16 tables use InnoDB. These screenshots show `DESC` and the row count for each table.
+Our database, `restaurants`, runs on Google Cloud SQL for MySQL `8.4.13-google` at `136.70.83.143` (instance `cs4750-restaurants-v2`, region `us-east4`). Our connections to the database use TLS, and all 16 tables use InnoDB.
+
+The screenshot below shows the instance in the Google Cloud console. The app uses `cs4750-restaurants-v2` (circled), which replaced our original instance, `cs4750-restaurants`, when that one stopped working.
+
+![Cloud SQL instances in the Google Cloud console](./media/gcp/cloud_sql_instances.png){width="100%" fig-pos="H"}
+
+The screenshots that follow show `DESC` and the row count for each table.
 
 ### User
 
@@ -149,6 +155,8 @@ Our database, `restaurants`, runs on Google Cloud SQL for MySQL `8.4.13-google` 
 
 Our app, Curbside, is hosted on Google Cloud Run in the `us-east4` region. Because the app and the database are both on GCP, every user of the live app shares the same database.
 
+![The curbside service in Cloud Run](./media/gcp/cloud_run_service.png){width="100%" fig-pos="H"}
+
 | Part | What we used |
 |------------------------------------|------------------------------------|
 | Language and framework | Python 3, Flask 3.1.3 |
@@ -161,7 +169,17 @@ Our app, Curbside, is hosted on Google Cloud Run in the `us-east4` region. Becau
 
 ## Deploying and Running the Project
 
-Open <https://curbside-626638933293.us-east4.run.app/>. No further setup is needed: create an account, then open **My vendors** and create a listing to try the owner tools. Running the project locally is possible, but we are not providing the keys needed to do so.
+**Using the hosted app.** Open <https://curbside-626638933293.us-east4.run.app/>. No setup is needed: create an account, then open **My vendors** and create a listing to try the owner tools.
+
+**Running it yourself.** Every file needed is in the repo, and its `README.md` has the full commands. The steps are:
+
+1. **Database.** On MySQL 8, run `sql/restaurants_dump.sql` as an administrator. It creates the `restaurants` database with all 16 tables, the CHECK constraints, the triggers and the data. (`sql/create_tables.sql` and `sql/triggers.sql` build an empty copy instead.) On a local server, also load MySQL's time zone tables, because the app converts stop times with `CONVERT_TZ`; Cloud SQL already has them.
+2. **Database accounts.** Create the app's account with `CREATE USER 'curbside_app'@'%' IDENTIFIED BY '...'`, then run `curbside/app_permissions.sql`. `curbside/dev_permissions.sql` creates the developer account from Part 3.
+3. **App.** In the `curbside` folder, create a virtual environment and run `pip install -r requirements.txt`. Copy `.env.example` to `.env`, then set `SECRET_KEY` to a random value and `DB_HOST`, `DB_PORT`, `DB_USER` and `DB_PASSWORD` to your database.
+4. **Run.** Start the app with `python -m flask --app app run --port=8080` and open <http://127.0.0.1:8080/>.
+5. **Deploy to Cloud Run (optional).** From `curbside/`, run `gcloud run deploy curbside --source .` with the Cloud SQL instance attached, the database user and socket path as environment variables, and the signing key and database password from Secret Manager. `curbside/README.md` has the full command and the service account setup.
+
+We do not publish our own database password or signing key. Anyone running the project creates their own when they set up the database and `.env`.
 
 ## Advanced SQL in the App
 
