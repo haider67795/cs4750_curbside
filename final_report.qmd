@@ -15,7 +15,7 @@ author:
   - name: "Matthew Vu (qjy4pm)"
 ---
 
-**Repo:** <https://github.com/haider67795/cs4750_restaurants>
+**Repo:** <https://github.com/haider67795/cs4750_curbside>
 
 **Live URL:** <https://curbside-626638933293.us-east4.run.app/>
 
