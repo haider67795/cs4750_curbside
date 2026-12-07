@@ -1,0 +1,32 @@
+# Local secrets
+.env
+*.env.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Tools
+cloud-sql-proxy
+cloud-sql-proxy.exe
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Quarto and LaTeX render output (final_report.pdf is kept)
+*_files/
+.quarto/
+/*.tex
+/*.log
+/*.aux
+/*.out
+/*.toc
+/*.html
